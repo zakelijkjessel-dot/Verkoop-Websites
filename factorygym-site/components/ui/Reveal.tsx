@@ -1,9 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { clsx } from "@/lib/clsx";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+// NB: reduced motion wordt centraal geregeld via <MotionConfig reducedMotion="user">
+// (zie MotionProvider). Daardoor faadt opacity wél in maar worden transforms
+// uitgeschakeld — en blijft er nooit inhoud op opacity:0 "hangen".
 
 export function Reveal({
   children,
@@ -18,20 +22,13 @@ export function Reveal({
   className?: string;
   as?: "div" | "span" | "li";
 }) {
-  const reduce = useReducedMotion();
   const MotionTag = motion[as];
-
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
   return (
     <MotionTag
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.75, ease: EASE, delay }}
     >
       {children}
@@ -39,7 +36,6 @@ export function Reveal({
   );
 }
 
-// Gestaggerde groep: geef kinderen via <RevealStagger> en <RevealItem>
 export function RevealStagger({
   children,
   stagger = 0.07,
@@ -49,14 +45,12 @@ export function RevealStagger({
   stagger?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true, amount: 0.12 }}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: stagger } },
@@ -76,8 +70,6 @@ export function RevealItem({
   y?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -91,7 +83,7 @@ export function RevealItem({
   );
 }
 
-// Kop regel-voor-regel uit een masker omhoog
+// Kop regel-voor-regel uit een masker omhoog (gebruikt animate-on-mount)
 export function RevealHeading({
   lines,
   className,
@@ -101,24 +93,19 @@ export function RevealHeading({
   className?: string;
   lineClassName?: string;
 }) {
-  const reduce = useReducedMotion();
   return (
     <span className={clsx("block", className)}>
       {lines.map((line, i) => (
         <span key={i} className="reveal-mask">
-          {reduce ? (
-            <span className={clsx("block", lineClassName)}>{line}</span>
-          ) : (
-            <motion.span
-              className={clsx("block", lineClassName)}
-              initial={{ y: "110%" }}
-              whileInView={{ y: "0%" }}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              transition={{ duration: 0.8, ease: EASE, delay: i * 0.08 }}
-            >
-              {line}
-            </motion.span>
-          )}
+          <motion.span
+            className={clsx("block", lineClassName)}
+            initial={{ y: "110%" }}
+            whileInView={{ y: "0%" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: EASE, delay: i * 0.08 }}
+          >
+            {line}
+          </motion.span>
         </span>
       ))}
     </span>

@@ -113,8 +113,18 @@ for (const [name, urlPath] of pairs) {
     await page.goto(base + urlPath, { waitUntil: "networkidle", timeout: 60000 });
     await autoScroll(page);
     await page.waitForTimeout(500);
+    // Betrouwbaarder dan fullPage: zet viewport op paginahoogte en maak gewone capture.
+    const pageHeight = await page.evaluate(() =>
+      Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      )
+    );
+    await page.setViewportSize({ width: w, height: Math.min(pageHeight, 16000) });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(350);
     const file = path.join(shotDir, `${name}-${w}.png`);
-    await page.screenshot({ path: file, fullPage: true });
+    await page.screenshot({ path: file });
     results.push(file);
     await context.close();
   }

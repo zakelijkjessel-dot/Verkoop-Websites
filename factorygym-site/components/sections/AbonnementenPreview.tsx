@@ -11,7 +11,7 @@ export function AbonnementenPreview() {
         <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <Reveal>
-              <SectionLabel nummer="04" className="text-ink/60">
+              <SectionLabel nummer="04" onLight>
                 Abonnementen
               </SectionLabel>
             </Reveal>

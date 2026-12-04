@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -44,10 +45,12 @@ export default function RootLayout({
     <html lang="nl" className={`${anton.variable} ${inter.variable}`}>
       <body className="font-body bg-ink text-white antialiased">
         <SmoothScroll />
-        <Header />
-        {children}
-        <Footer />
-        <FloatingWhatsApp />
+        <MotionProvider>
+          <Header />
+          {children}
+          <Footer />
+          <FloatingWhatsApp />
+        </MotionProvider>
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

@@ -112,6 +112,23 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 
 ---
 
+## Fase 6 — Abonnementen + App ✅ KLAAR
+
+**Gedaan**
+- `app/abonnementen/page.tsx`: `PageHero` ("Lidmaatschappen", al vanaf € 33,95 p/m) + 4 prijskaarten (Pro uitgelicht) + uitleg (Sportivity-betaling, "van 10-rittenkaart tot halfjaarabonnement", "Neem contact op").
+- `ZoWerktHet.tsx`: tijdlijn in 4 stappen met rode lijn die zich bij scrollen intekent.
+- `AppFuncties.tsx`: lichte sectie met telefoonmockup + 6 app-functies (icoon-grid) + store-badges.
+- Herbruikbare `PageHero.tsx` (met/zonder achtergrondfoto).
+
+**Belangrijke bugfix (hele site)**
+- Reveal-animaties lieten bij `prefers-reduced-motion` secties leeg: de server rende­rde `opacity:0` en de reduced-motion-tak verving dat door een gewone div zonder de opacity te resetten → inhoud bleef onzichtbaar. Opgelost met **`<MotionConfig reducedMotion="user">`** (motion regelt reduced-motion nu zelf: opacity faadt wél, transforms uit) en `Reveal` altijd als motion-component. Reduced-motion-gebruikers zien nu alle inhoud.
+- `SectionLabel` kreeg een nette `onLight`-variant (leesbaar op betongrijs).
+
+**Controle**
+- Build foutloos. Screenshots `_screenshots/fase6/` (375 + 1440) bekeken: titel, prijskaarten, tijdlijn en app-functies correct, ook onder reduced-motion.
+
+---
+
 ## Aangepast t.o.v. oude site
 (wordt per fase aangevuld)
 - **Logo**: het echte logobestand van de oude site is **wit** (op transparant), niet geel. Zo gebruikt op de donkere site (niets verzonnen). De gele-logo-aanname uit de masterprompt gaat voor dit bestand dus niet op.

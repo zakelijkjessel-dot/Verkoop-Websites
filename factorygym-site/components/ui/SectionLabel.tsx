@@ -4,16 +4,20 @@ import { clsx } from "@/lib/clsx";
 export function SectionLabel({
   nummer,
   children,
+  onLight = false,
   className,
 }: {
   nummer?: string;
   children: React.ReactNode;
+  onLight?: boolean;
   className?: string;
 }) {
   return (
-    <span className={clsx("section-label", className)}>
+    <span className={clsx("section-label", onLight && "on-light", className)}>
       {nummer && <span className="text-red">{nummer}</span>}
-      {nummer && <span className="text-white/30">/</span>}
+      {nummer && (
+        <span className={onLight ? "text-ink/30" : "text-white/30"}>/</span>
+      )}
       <span>{children}</span>
     </span>
   );

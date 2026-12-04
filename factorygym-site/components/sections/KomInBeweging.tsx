@@ -9,7 +9,7 @@ export function KomInBeweging() {
       <div className="container-fg grid items-center gap-10 py-20 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:py-28">
         <div>
           <Reveal>
-            <SectionLabel nummer="02" className="text-ink/60">
+            <SectionLabel nummer="02" onLight>
               Welkom
             </SectionLabel>
           </Reveal>
