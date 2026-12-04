@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Kleuren — designsysteem "The Factory" */
+  --ink: #0b0b0c; /* hoofdachtergrond (bijna zwart) */
+  --steel-900: #141416; /* kaarten, panelen */
+  --steel-800: #1c1c1f; /* hover-vlakken */
+  --steel-700: #2a2a2f; /* randen, lijnen */
+  --steel-400: #8b8b93; /* gedempte tekst */
+  --concrete: #eeece8; /* lichte secties */
+  --white: #ffffff;
+  --red: #fa2a20; /* exacte rood oude site */
+  --red-hover: #ff3a30; /* ~8% lichter */
+  --red-glow: rgba(250, 42, 32, 0.35);
+  --brand-yellow: #f4c400; /* alleen voor het logo */
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background-color: var(--ink);
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis beheert scroll; geen native smooth zodat er niet gevochten wordt */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    background-color: var(--ink);
+    color: var(--white);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-anton), Impact, sans-serif;
+    text-transform: uppercase;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+
+  p {
+    max-width: 65ch;
+  }
+
+  ::selection {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  /* Zichtbare focus — toegankelijkheid */
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  /* Sectie-breedte */
+  .container-fg {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-fg {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Gedempte witte tekst (72%) op donker */
+  .text-muted {
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .text-muted-strong {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Sectielabel: — 01 / ABONNEMENTEN met rood streepje */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .section-label::before {
+    content: "";
+    width: 2rem;
+    height: 2px;
+    background: var(--red);
+    display: inline-block;
+  }
+
+  /* Signatuur: rode diagonale streep */
+  .red-slash {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Knoppen */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8125rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    min-height: 48px;
+    line-height: 1;
+  }
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+  .btn-primary:hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+    box-shadow: 0 0 36px -4px var(--red-glow);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .btn-secondary:hover {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--white);
+  }
+  .btn-on-light.btn-secondary {
+    color: var(--ink);
+    border-color: rgba(11, 11, 12, 0.3);
+  }
+  .btn-on-light.btn-secondary:hover {
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+  }
+
+  /* Kaart */
+  .card-fg {
+    background: var(--steel-900);
+    border: 1px solid var(--steel-700);
+    border-radius: 6px;
+    transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-fg:hover {
+    border-color: var(--red);
+  }
+
+  /* Grain-overlay over de hele site */
+  .grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Reveal-maskers voor tekst */
+  .reveal-mask {
+    overflow: hidden;
+    display: block;
+  }
+
+  /* Foto's — consistente look via CSS */
+  .pic {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+  .pic > picture,
+  .pic > img,
+  .pic > picture > img {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+  .pic--grade > picture > img,
+  .pic--grade > img {
+    filter: contrast(1.06) saturate(1.04) brightness(0.97);
+  }
+  .pic--grade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 120% at 50% 38%,
+      transparent 55%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+  }
+}
+
+@layer utilities {
+  /* Diagonale rode streep als achtergrondelement */
+  .bg-diagonal-red {
+    background-image: repeating-linear-gradient(
+      -60deg,
+      transparent,
+      transparent 22px,
+      rgba(0, 0, 0, 0.18) 22px,
+      rgba(0, 0, 0, 0.18) 44px
+    );
+  }
+
+  .clip-wipe-hidden {
+    clip-path: inset(0 100% 0 0);
+  }
+  .clip-wipe-shown {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .balance {
+    text-wrap: balance;
+  }
+}
+
+/* Lettertype-fallback om layout-shift te beperken */
+.font-display {
+  font-family: var(--font-anton), Impact, sans-serif;
+}
+
+/* prefers-reduced-motion: alle beweging uit, directe eindstand */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

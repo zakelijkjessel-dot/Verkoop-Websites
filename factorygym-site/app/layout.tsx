@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { Anton, Inter } from "next/font/google";
+import "./globals.css";
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://factorygym.nl"),
+  title: {
+    default: "Factory Gym Waalwijk | 24/7 sportschool met 300+ toestellen",
+    template: "%s | Factory Gym Waalwijk",
+  },
+  description:
+    "Factory Gym is de 24/7 sportschool in het centrum van Waalwijk. 1500 m², 300+ toestellen, personal training en de enige poseerruimte in de Benelux.",
+  openGraph: {
+    type: "website",
+    locale: "nl_NL",
+    siteName: "Factory Gym",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="nl" className={`${anton.variable} ${inter.variable}`}>
+      <body className="font-body bg-ink text-white antialiased">
+        {children}
+        <div className="grain" aria-hidden="true" />
+      </body>
+    </html>
+  );
+}
