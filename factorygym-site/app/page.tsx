@@ -1,12 +1,30 @@
-// Tijdelijke placeholder — wordt in Fase 5 vervangen door de echte home.
-export default function HomePlaceholder() {
+import { Hero } from "@/components/sections/Hero";
+import { Cijfers } from "@/components/sections/Cijfers";
+import { ProbeerZelf } from "@/components/sections/ProbeerZelf";
+import { KomInBeweging } from "@/components/sections/KomInBeweging";
+import { WatWeBieden } from "@/components/sections/WatWeBieden";
+import { AbonnementenPreview } from "@/components/sections/AbonnementenPreview";
+import { ImpressieStrip } from "@/components/sections/ImpressieStrip";
+import { AppSectie } from "@/components/sections/AppSectie";
+import { ContactBlok } from "@/components/sections/ContactBlok";
+import { DagkaartCTA } from "@/components/sections/DagkaartCTA";
+import { Marquee } from "@/components/ui/Marquee";
+import { feitenBand } from "@/content/site";
+
+export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <div className="text-center">
-        <p className="section-label justify-center">In aanbouw</p>
-        <h1 className="mt-4 font-display text-h1">Factory Gym</h1>
-        <p className="mt-4 text-muted">Home volgt in Fase 5.</p>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <Marquee items={[...feitenBand]} variant="red" speedSeconds={28} />
+      <Cijfers />
+      <ProbeerZelf />
+      <KomInBeweging />
+      <WatWeBieden />
+      <AbonnementenPreview />
+      <ImpressieStrip />
+      <AppSectie />
+      <ContactBlok />
+      <DagkaartCTA />
+    </>
   );
 }

@@ -76,8 +76,45 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 
 ---
 
+## Fase 4 — Layout ✅ KLAAR
+
+**Gedaan**
+- `components/layout/SmoothScroll.tsx`: Lenis smooth scroll + soepele ankerlinks, uit bij `prefers-reduced-motion`.
+- `components/layout/Header.tsx`: topbalk (desktop volledig: 24/7 open · adres · tel · e-mail · socials; mobiel: "24/7 open · Bel ons" + socials) + sticky navbar (transparant over hero, bij scrollen ink/85 + blur + rode onderlijn, actieve pagina rood streepje) + **fullscreen mobiel menu** met gestaggerde Anton-links en onderaan telefoon/WhatsApp/Word lid.
+- `components/layout/Footer.tsx`: logo, "Bigger. Faster. Stronger.", socials, menu, contact (tel/e-mail/adres/"24/7 open met de Factory Gym App"), app-badges, Privacy + Algemene Voorwaarden, copyright "© 2026 Sportschool Waalwijk B.V. · KvK 63132443". Met **"JOIN THE MOVEMENT"** outline-marquee erboven.
+- `components/layout/FloatingWhatsApp.tsx`: zwevende WhatsApp-knop rechtsonder, verschijnt na 400px scrollen.
+- `app/not-found.tsx`: 404 "DEZE PAGINA IS AAN HET RUSTEN." + knop "Terug naar de vloer →" (wordt `404.html`).
+- `public/_redirects`: 301-redirects van alle oude URL's (met én zonder slash) naar de nieuwe routes.
+- Iconenset `components/ui/Icons.tsx`, `Logo.tsx`.
+
+**Controle**
+- Build foutloos. Screenshots `_screenshots/fase4/` (home 375/1440, 404, mobiel-menu) bekeken: topbalk/navbar/footer/marquee/WhatsApp correct, mobiel menu werkt.
+
+---
+
+## Fase 5 — Home ✅ KLAAR
+
+**Gedaan** (secties in `components/sections/`)
+- `Hero.tsx`: fullscreen slideshow van 4 vloerfoto's (Ken Burns + crossfade), donkere gradient, "BIGGER. FASTER. STRONGER." woord-voor-woord met rode diagonale streep, subtitel, 2 knoppen (dagkaart €9,99 + abonnementen), label "24/7 open · Factory Gym App", scroll-indicator.
+- Rode feiten-marquee (`Marquee`).
+- `Cijfers.tsx`: 24/7 · 300+ · 1.500 m² · 700+ (tellen op).
+- `ProbeerZelf.tsx`: dagkaart-tekst + foto met parallax (`Parallax.tsx`).
+- `KomInBeweging.tsx`: lichte sectie (betongrijs), 1500 m² Waalwijk.
+- `WatWeBieden.tsx` + `FeatureCards.tsx`: 4 kaarten (hover: foto zoomt, rode onderlijn).
+- `AbonnementenPreview.tsx`: lichte sectie "Al vanaf € 33,95 p/m" + 4 prijskaarten (lichte variant van `PriceCard`).
+- `ImpressieStrip.tsx`: horizontale fotoscroll (GSAP pin+scrub op desktop, swipe op mobiel).
+- `AppSectie.tsx`: telefoonmockup + tekst + store-badges.
+- `ContactBlok.tsx` + `ContactForm.tsx` (Netlify Forms, honeypot, validatie, trainer-voorinvulling) + `MapEmbed.tsx` (kaart-na-klik met gebouwfoto + Route plannen).
+- `DagkaartCTA.tsx`: rode eind-CTA met diagonale strepen.
+
+**Controle**
+- Build foutloos. Screenshots `_screenshots/fase5/` (375 + 1440) bekeken: samenhangend premium ontwerp, ritme met 2 lichte secties, **geen horizontale scroll** (gecontroleerd met script op 375 en 1440).
+
+---
+
 ## Aangepast t.o.v. oude site
 (wordt per fase aangevuld)
+- **Logo**: het echte logobestand van de oude site is **wit** (op transparant), niet geel. Zo gebruikt op de donkere site (niets verzonnen). De gele-logo-aanname uit de masterprompt gaat voor dit bestand dus niet op.
 - **Uitgesloten foto's**: `gym_41.jpg` (box-jump) en `gym-49.jpg` (touwklim) lijken stockfoto's (donkere studio-look, afwijkend van de echte gym, niet in de masterprompt-checklist) → weggelaten om de regel "geen stockfoto's van andere sportscholen" te respecteren. Ook een bijna-duplicaat (`2025/01 Factory-gym-f1`) weggelaten.
 - **Impressie-filters**: het filter "Gebouw" is weggelaten omdat er geen echte gebouw-/buitenfoto's zijn (de brede lege-hal-foto's horen bij de poseerruimte-galerij). Filters: Alles · Vloer · Machines · Vrije gewichten · Cardio · Poseerruimte.
 - **Dagkaart-prijs**: oude site had op poseerruimtepagina nog `€ 8,95` → overal **€ 9,99**.

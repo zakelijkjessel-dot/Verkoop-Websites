@@ -1,0 +1,33 @@
+# 301-redirects van de oude site naar de nieuwe routes (Netlify-formaat).
+# Met én zonder slash aan het eind.
+
+# Impressie
+/256877-2/            /impressie/            301!
+/256877-2             /impressie/            301!
+/impressie            /impressie/            301!
+
+# Poseerruimte
+/256938-2/            /poseerruimte/          301!
+/256938-2             /poseerruimte/          301!
+
+# Personal training
+/256924-2/            /personal-training/     301!
+/256924-2             /personal-training/     301!
+/personal-training    /personal-training/     301!
+
+# Abonnementen + App
+/factorygymapp/       /abonnementen/          301!
+/factorygymapp        /abonnementen/          301!
+
+# Contact
+/256950-2/            /contact/               301!
+/256950-2             /contact/               301!
+/contact              /contact/               301!
+
+# Privacy
+/privacy-policy/      /privacy/               301!
+/privacy-policy       /privacy/               301!
+
+# Oude WordPress-standaardpagina's
+/sample-page/         /                       301
+/hello-world/         /                       301

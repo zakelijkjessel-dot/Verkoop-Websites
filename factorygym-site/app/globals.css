@@ -272,6 +272,19 @@
   font-family: var(--font-anton), Impact, sans-serif;
 }
 
+/* Ken Burns-zoom voor de hero-slideshow */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate(-1.5%, -1%);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 7s ease-out forwards;
+}
+
 /* prefers-reduced-motion: alle beweging uit, directe eindstand */
 @media (prefers-reduced-motion: reduce) {
   *,

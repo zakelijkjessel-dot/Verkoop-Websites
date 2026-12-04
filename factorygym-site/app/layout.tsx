@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 
 const anton = Anton({
   weight: "400",
@@ -39,7 +43,11 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${anton.variable} ${inter.variable}`}>
       <body className="font-body bg-ink text-white antialiased">
+        <SmoothScroll />
+        <Header />
         {children}
+        <Footer />
+        <FloatingWhatsApp />
         <div className="grain" aria-hidden="true" />
       </body>
     </html>
