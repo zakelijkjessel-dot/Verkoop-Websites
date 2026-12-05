@@ -12,6 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalDoc
       eyebrow="Privacy"
+      pad="/privacy/"
       titel="Privacy en Gegevensverwerking"
       intro={privacyIntro}
       artikelen={privacyArtikelen}

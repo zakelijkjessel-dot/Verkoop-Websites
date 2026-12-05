@@ -12,6 +12,7 @@ export default function VoorwaardenPage() {
   return (
     <LegalDoc
       eyebrow="Juridisch"
+      pad="/algemene-voorwaarden/"
       titel="Algemene Voorwaarden"
       artikelen={voorwaardenArtikelen}
     />

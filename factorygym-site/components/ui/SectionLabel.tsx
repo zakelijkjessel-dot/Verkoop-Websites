@@ -16,7 +16,7 @@ export function SectionLabel({
     <span className={clsx("section-label", onLight && "on-light", className)}>
       {nummer && <span className="text-red">{nummer}</span>}
       {nummer && (
-        <span className={onLight ? "text-ink/30" : "text-white/30"}>/</span>
+        <span aria-hidden="true" className={onLight ? "text-ink/30" : "text-white/30"}>/</span>
       )}
       <span>{children}</span>
     </span>

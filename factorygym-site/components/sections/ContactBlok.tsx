@@ -57,7 +57,7 @@ export function ContactBlok({
                     <Ico name={g.icon} />
                   </span>
                   <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.1em] text-white/40">
+                    <div className="text-xs font-semibold uppercase tracking-[0.1em] text-white/70">
                       {g.label}
                     </div>
                     <div className="mt-1 text-sm text-white/85">{g.value}</div>

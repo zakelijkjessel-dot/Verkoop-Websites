@@ -5,22 +5,24 @@ export function LegalDoc({
   eyebrow,
   titel,
   intro,
+  pad,
   artikelen,
 }: {
   eyebrow: string;
   titel: string;
   intro?: string;
+  pad?: string;
   artikelen: Artikel[];
 }) {
   return (
     <main>
-      <PageHero eyebrow={eyebrow} titel={titel} subtitel={intro} />
+      <PageHero eyebrow={eyebrow} titel={titel} subtitel={intro} pad={pad} />
 
       <div className="container-fg py-14 md:py-20">
         <div className="mx-auto max-w-prose">
           {/* Inhoudsopgave */}
           <nav aria-label="Inhoudsopgave" className="mb-12 rounded-md border border-steel-800 bg-steel-900/50 p-6">
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/40">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-white/70">
               Inhoud
             </h2>
             <ol className="space-y-2">

@@ -17,11 +17,13 @@ export default function AbonnementenPage() {
     <main>
       <PageHero
         eyebrow="Abonnementen"
+        pad="/abonnementen/"
         titel="Lidmaatschappen"
         subtitel={`Al vanaf ${abonnementenVanaf} p/m. Flexibele opties, van 10-rittenkaart tot halfjaarabonnement — met onbeperkte toegang tot al onze faciliteiten.`}
       />
 
       <section className="container-fg pb-8">
+        <h2 className="sr-only">Onze lidmaatschappen</h2>
         <RevealStagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {abonnementen.map((abo) => (
             <RevealItem key={abo.id} className="h-full">

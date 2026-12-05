@@ -23,7 +23,7 @@ export function Hero() {
   return (
     <section className="relative flex h-[100svh] min-h-[620px] items-center overflow-hidden">
       {/* Slideshow */}
-      <div className="absolute inset-0 -z-10 bg-ink">
+      <div className="absolute inset-0 z-0 bg-ink">
         {slides.map((f, i) => (
           <div
             key={f.src}
@@ -46,11 +46,11 @@ export function Hero() {
           </div>
         ))}
         {/* Donkere gradient over de foto */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent" />
       </div>
 
-      <div className="container-fg w-full pt-24">
+      <div className="container-fg relative z-10 w-full pt-24">
         <motion.p
           className="section-label"
           initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -116,7 +116,7 @@ export function Hero() {
       </div>
 
       {/* Scroll-indicator */}
-      <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/50 md:flex">
+      <div className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/65 md:flex">
         <span className="text-[0.6rem] font-semibold uppercase tracking-[0.2em]">Scroll</span>
         <span className="h-10 w-px bg-gradient-to-b from-white/50 to-transparent" />
       </div>

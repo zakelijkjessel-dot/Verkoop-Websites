@@ -21,6 +21,7 @@ export default function ImpressiePage() {
     <main>
       <PageHero
         eyebrow="Impressie"
+        pad="/impressie/"
         titel="Ervaar de vloer"
         subtitel="Een kijkje op 1500 m² Factory Gym — van de trainingsvloer tot de poseerruimte."
       />

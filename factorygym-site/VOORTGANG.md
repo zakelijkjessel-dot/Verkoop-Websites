@@ -180,6 +180,30 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 
 ---
 
+## Fase 11 — Afwerking en eindcontrole ✅ KLAAR
+
+**SEO**
+- Per-pagina `title` + `description` (template "… | Factory Gym Waalwijk").
+- JSON-LD: **ExerciseGym** (naam, adres, telefoon, e-mail, `openingHoursSpecification` Mo–Su 00:00–23:59, socials, `priceRange "€9,99 - €40"`) site-breed + **BreadcrumbList** per subpagina.
+- **Open Graph-afbeelding** `public/og.jpg` (1200×630): gymfoto + donkere overlay + logo + "BIGGER. FASTER. STRONGER." + rode streep. OG/Twitter-tags in metadata.
+- Favicon + app-iconen (`app/icon.png` 512, `app/apple-icon.png` 180, `public/favicon.ico`).
+- `app/sitemap.ts` → `sitemap.xml` (9 publieke pagina's) en `app/robots.ts` → `robots.txt` (met sitemap, `/stijl` en `/bedankt` disallow).
+
+**Controle**
+- **Geen horizontale scroll** op 375/768/1024/1440/1920 × alle 12 routes (60 combinaties, script).
+- **Links**: alle 12 interne links HTTP 200; 8 externe links kloppen (Sportivity ×1 registratie + 2 app-stores, WhatsApp, Facebook, Instagram, Google Maps route + reviews). Geen Virtuagym, geen oud e-mailadres.
+- **Lighthouse (mobiel, met gzip zoals Netlify)** — normen gehaald:
+  - Home: Perf **89** · A11y **96** · Best Practices **100** · SEO **100**
+  - Abonnementen: Perf **92** · A11y **96** · BP **100** · SEO **100**
+  - Impressie: Perf **95** · A11y **96** · BP **100** · SEO **100**
+- Twee bugs gevonden en opgelost tijdens de eindcontrole:
+  - Hero-achtergrondfoto viel soms weg door `-z-10` → opgelost (slideshow `z-0`, inhoud `relative z-10`).
+  - Prestatie: hero-tekst stond op `opacity:0` tot JS laadde (slechte LCP). PageHero-inhoud nu direct server-side zichtbaar met pure-CSS entree; impressiegalerij laadt progressief. LCP ~9s → ~3s.
+- `_oud/INVENTARIS.md` volledig afgevinkt met eindcontrole-samenvatting.
+- `npm run build` foutloos (18 statische routes).
+
+---
+
 ## Aangepast t.o.v. oude site
 (wordt per fase aangevuld)
 - **Logo**: het echte logobestand van de oude site is **wit** (op transparant), niet geel. Zo gebruikt op de donkere site (niets verzonnen). De gele-logo-aanname uit de masterprompt gaat voor dit bestand dus niet op.
@@ -190,3 +214,46 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 - **Inschrijflink**: oude site had op de app-pagina nog een **Virtuagym-webshoplink** → overal vervangen door de **Sportivity**-registratielink.
 - **E-mailadres**: oude Algemene Voorwaarden had `info@factory-gym.nl`, Privacy had placeholder `[e-mailadres van Factory Gym]` → overal **info@factorygym.nl**.
 - **Spelfouten oude site** (worden rechtgezet): "Openingtijden" → Openingstijden, "Posseerruimte"/"Poseerruimte" consequent, "Eenmalig toeganf" → toegang, paginatitel "Pesrsonal Trainer" → Personal Trainer, "Bigger.Faster.Stronger" → "Bigger. Faster. Stronger.".
+
+---
+
+# EINDVERSLAG
+
+## Wat er gebouwd is
+Een complete, nieuwe voorbeeldwebsite voor **Factory Gym Waalwijk** — donker, industrieel, met rood (#fa2a20) als enige accentkleur, Anton-koppen en Inter-tekst. Gebouwd met **Next.js (App Router, statische export)**, Tailwind, en animaties met motion, GSAP en Lenis.
+
+**Pagina's (12 routes):** Home, Over ons, Impressie (masonry + filters + lightbox), Poseerruimte (spotlight-effect), Personal training (trainerkaarten), Abonnementen + App, Contact (Netlify-formulier + kaart-na-klik), Bedankt, Privacy, Algemene Voorwaarden, 404, en een interne stijlgids `/stijl` (noindex).
+
+**Kenmerken:** 24/7-topbalk, sticky navbar met mobiel fullscreen-menu, zwevende WhatsApp-knop, hero-slideshow, optellende cijfers, "Zo werkt het"-tijdlijn, app-functies, prijskaarten, intro-animatie, paginaovergangen, custom cursor + magnetische knoppen. Alles respecteert `prefers-reduced-motion`. 57 eigen foto's geoptimaliseerd naar AVIF+WebP (640/1280/1920) met Nederlandse alt-teksten.
+
+**Alle inschrijfknoppen** → Sportivity. **App-badges** → Sportivity-app. **Prijzen:** Pro € 40 · Medium € 33,95 · 10 Ritten € 75 · Dagkaart € 9,99 · Poseerruimte € 9,99.
+
+## Aangepast t.o.v. de oude site (samenvatting)
+- Dagkaart/poseerruimte: € 8,95 → **€ 9,99**
+- Virtuagym-link → **Sportivity**
+- `info@factory-gym.nl` en lege placeholder → **info@factorygym.nl**
+- Spelfouten rechtgezet (Openingstijden, Poseerruimte, toegang, Personal Trainer, "Bigger. Faster. Stronger.")
+- Logo: echte bestand is wit (niet geel) — zo gebruikt
+- 2 vermoedelijke stockfoto's + 1 duplicaat weggelaten; "Gebouw"-filter weggelaten (geen geschikte foto's)
+
+## Online zetten op Netlify
+De site is een **statische export** — de map `out/` (na `npm run build`) is volledig te hosten.
+
+**Optie A — via GitHub (aanbevolen):**
+1. Ga naar [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project** → kies deze GitHub-repo.
+2. **Base directory:** `factorygym-site`
+3. **Build command:** `npm run build`
+4. **Publish directory:** `factorygym-site/out`
+5. Klik **Deploy**. De `public/_redirects` (301 van alle oude URL's) en `robots.txt`/`sitemap.xml` worden automatisch meegenomen.
+
+**Optie B — handmatig (snel tonen):**
+1. `cd factorygym-site && npm install && npm run build`
+2. Sleep de map `factorygym-site/out` op [app.netlify.com/drop](https://app.netlify.com/drop).
+
+**Na de eerste deploy:**
+- **Contactformulier:** Netlify detecteert het formulier "informatie" automatisch (Forms moet aanstaan). Inzendingen verschijnen onder **Forms**; stel daar een e-mailnotificatie naar info@factorygym.nl in.
+- **Domein:** koppel `factorygym.nl` onder **Domain settings** (en zet `www` door naar de hoofddomein of andersom).
+- **Controleer** daarna Lighthouse op de live URL (CDN + brotli geven doorgaans nog iets hogere scores dan lokaal gemeten).
+
+## Later makkelijk aanpassen
+Alle teksten, prijzen en links staan in `content/` (`site.ts`, `abonnementen.ts`, `trainers.ts`, `faciliteiten.ts`, `app.ts`, `privacy.ts`, `voorwaarden.ts`). Foto's bijwerken: nieuwe bestanden in `_oud/fotos/` of `public/images/`, mapping in `scripts/process-images.mjs`, dan `npm run images`. Trainers krijgen automatisch een bio/specialisatie-veld dat alleen verschijnt als het gevuld is. Een verborgen `Reviews`-component kan later met echte reviews gevuld worden.

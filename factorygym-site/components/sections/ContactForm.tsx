@@ -45,7 +45,7 @@ export function ContactForm() {
   }
 
   const inputBase =
-    "w-full rounded-sm border bg-steel-900 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-red transition-colors";
+    "w-full rounded-sm border bg-steel-900 px-4 py-3 text-white placeholder:text-white/55 focus:outline-none focus:border-red transition-colors";
 
   return (
     <form
@@ -124,7 +124,7 @@ export function ContactForm() {
         {!submitting && <span className="btn-arrow" aria-hidden="true">→</span>}
       </button>
 
-      <p className="text-xs text-white/40">
+      <p className="text-xs text-white/70">
         Door te versturen ga je akkoord met ons{" "}
         <a href="/privacy" className="underline hover:text-white">
           privacybeleid

@@ -47,7 +47,7 @@ export function AppSectie() {
             </div>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-6 text-sm text-white/50">
+            <p className="mt-6 text-sm text-white/65">
               Gratis voor leden · Binnenkomen met de QR-code uit de app.
             </p>
           </Reveal>

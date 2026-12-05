@@ -22,7 +22,7 @@ export function TrainerCard({ trainer }: { trainer: Trainer }) {
           {trainer.naam}
           <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-red transition-transform duration-300 ease-power group-hover:scale-x-100" />
         </h3>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.1em] text-white/50">
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.1em] text-white/65">
           {trainer.rol}
         </p>
 

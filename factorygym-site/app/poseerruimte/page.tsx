@@ -23,6 +23,7 @@ export default function PoseerruimtePage() {
     <main>
       <PageHero
         eyebrow="Poseerruimte"
+        pad="/poseerruimte/"
         titel="Poseerruimte"
         subtitel="De enige in de Benelux — in het hart van Waalwijk. Waar creatieve fotografie tot leven komt."
         foto={heroFoto}

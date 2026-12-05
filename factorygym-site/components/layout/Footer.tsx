@@ -44,7 +44,7 @@ export function Footer() {
 
           {/* Menu */}
           <nav>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">Menu</h3>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Menu</h2>
             <ul className="mt-5 space-y-3">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -58,7 +58,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">Contact</h3>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Contact</h2>
             <ul className="mt-5 space-y-3 text-sm text-white/70">
               <li>
                 <a href={site.telefoon.tel} className="flex items-center gap-3 hover:text-white">
@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         {/* Onderbalk */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-steel-800 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-steel-800 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.juridisch.naam} · KvK {site.juridisch.kvk}</p>
           <div className="flex gap-5">
             <Link href="/privacy" className="hover:text-white">Privacy en Gegevensverwerking</Link>

@@ -15,7 +15,7 @@ export function Cijfers() {
             <div className="font-display text-5xl text-white md:text-6xl lg:text-7xl">
               <Counter to={c.waarde} suffix={c.suffix} />
             </div>
-            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/50">
+            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/65">
               {c.label}
             </div>
           </div>

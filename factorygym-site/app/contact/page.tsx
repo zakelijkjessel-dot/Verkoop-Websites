@@ -14,6 +14,7 @@ export default function ContactPage() {
     <main>
       <PageHero
         eyebrow="Contact"
+        pad="/contact/"
         titel="Probeer het eens zelf."
         subtitel="Ervaar Factory Gym met een dagkaart van € 9,99. Ons team beantwoordt graag je vragen over lidmaatschappen, trainingen en faciliteiten."
       >

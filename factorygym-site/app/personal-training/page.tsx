@@ -21,6 +21,7 @@ export default function PersonalTrainingPage() {
     <main>
       <PageHero
         eyebrow="Personal training"
+        pad="/personal-training/"
         titel="Personal Training"
         subtitel="Begeleiding op maat voor afvallen, sterker worden of een betere gezondheid — voor beginners én gevorderden."
         foto={heroFoto}

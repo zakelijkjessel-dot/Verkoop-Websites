@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Picture } from "@/components/ui/Picture";
 import { Lightbox } from "@/components/ui/Lightbox";
@@ -18,6 +18,29 @@ export function Galerij() {
     () => (filter === "alles" ? alle : alle.filter((f) => f.categorie === filter)),
     [filter, alle]
   );
+
+  // Progressief laden: eerst een viewport vol tonen (snelle LCP), daarna de rest
+  // pas ná het load-event (+ korte pauze) of zodra de bezoeker scrolt.
+  const INITIEEL = 12;
+  const [limiet, setLimiet] = useState(INITIEEL);
+  useEffect(() => {
+    setLimiet(INITIEEL);
+    let t: ReturnType<typeof setTimeout>;
+    const alles = () => setLimiet(Number.MAX_SAFE_INTEGER);
+    const start = () => {
+      t = setTimeout(alles, 1200);
+    };
+    window.addEventListener("scroll", alles, { once: true, passive: true });
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", start);
+      window.removeEventListener("scroll", alles);
+    };
+  }, [filter]);
+
+  const zichtbaar = items.slice(0, limiet);
 
   return (
     <>
@@ -53,7 +76,7 @@ export function Galerij() {
           transition={{ duration: 0.25 }}
           className="columns-2 gap-4 md:columns-3 lg:columns-4 [column-fill:_balance]"
         >
-          {items.map((f, i) => (
+          {zichtbaar.map((f, i) => (
             <motion.button
               key={f.src}
               type="button"

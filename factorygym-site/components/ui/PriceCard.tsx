@@ -42,7 +42,7 @@ export function PriceCard({
           {abo.prijs}
         </span>
         {abo.prijsSub && (
-          <span className={clsx("mb-1 text-sm", onLight ? "text-ink/50" : "text-white/50")}>
+          <span className={clsx("mb-1 text-sm", onLight ? "text-ink/50" : "text-white/65")}>
             {abo.prijsSub}
           </span>
         )}

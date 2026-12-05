@@ -25,6 +25,7 @@ export default function OverOnsPage() {
     <main>
       <PageHero
         eyebrow="Since 2015"
+        pad="/over-ons/"
         titel="Over ons"
         subtitel="Elke training is een nieuwe kans om jezelf te ontdekken en te groeien — ongeacht je startpunt."
         foto={heroFoto}
@@ -89,7 +90,7 @@ export default function OverOnsPage() {
             <div className="font-display text-5xl text-red md:text-7xl">
               <Counter to={300} suffix="+" />
             </div>
-            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/50">
+            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/65">
               Toestellen
             </div>
           </div>
@@ -97,7 +98,7 @@ export default function OverOnsPage() {
             <div className="font-display text-5xl text-white md:text-7xl">
               <Counter to={700} suffix="+" />
             </div>
-            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/50">
+            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/65">
               Leden
             </div>
           </div>

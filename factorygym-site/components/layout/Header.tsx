@@ -65,7 +65,7 @@ export function Header() {
             {/* Mobiel: beknopt */}
             <div className="flex items-center gap-3 md:hidden">
               <span className="text-red">24/7 open</span>
-              <span className="text-white/30">·</span>
+              <span aria-hidden="true" className="text-white/30">·</span>
               <a href={site.telefoon.tel} className="hover:text-white">
                 Bel ons
               </a>
@@ -73,13 +73,13 @@ export function Header() {
             {/* Desktop: volledig */}
             <div className="hidden items-center gap-4 md:flex">
               <span className="text-red">24/7 open</span>
-              <span className="text-white/20">·</span>
+              <span aria-hidden="true" className="text-white/20">·</span>
               <span>{site.adres.straat}, {site.adres.plaats}</span>
-              <span className="text-white/20">·</span>
+              <span aria-hidden="true" className="text-white/20">·</span>
               <a href={site.telefoon.tel} className="hover:text-white">
                 {site.telefoon.weergave}
               </a>
-              <span className="text-white/20">·</span>
+              <span aria-hidden="true" className="text-white/20">·</span>
               <a href={`mailto:${site.email}`} className="hover:text-white">
                 {site.email}
               </a>

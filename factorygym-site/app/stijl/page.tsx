@@ -75,7 +75,7 @@ export default function StijlPage() {
               />
               <div className="p-3">
                 <div className="text-sm font-semibold">{s.naam}</div>
-                <div className="text-xs text-white/50">{s.v}</div>
+                <div className="text-xs text-white/65">{s.v}</div>
               </div>
             </div>
           ))}
@@ -134,11 +134,11 @@ export default function StijlPage() {
         <div className="flex flex-wrap gap-12">
           <div>
             <Counter to={300} suffix="+" className="font-display text-6xl text-red" />
-            <div className="mt-1 text-sm text-white/50">Toestellen</div>
+            <div className="mt-1 text-sm text-white/65">Toestellen</div>
           </div>
           <div>
             <Counter to={700} suffix="+" className="font-display text-6xl" />
-            <div className="mt-1 text-sm text-white/50">Leden</div>
+            <div className="mt-1 text-sm text-white/65">Leden</div>
           </div>
         </div>
       </Block>
