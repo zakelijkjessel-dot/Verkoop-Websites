@@ -18,6 +18,8 @@ type PictureProps = {
   widths?: number[];
   /** Consistente foto-look (contrast/koeler/vignet). Default: aan voor foto's, uit voor losse bestanden. */
   grade?: boolean;
+  /** Natuurlijke hoogte behouden (voor masonry) i.p.v. de container vullen. */
+  natural?: boolean;
   className?: string;
   imgClassName?: string;
 };
@@ -31,6 +33,7 @@ export function Picture({
   priority = false,
   widths = DEFAULT_WIDTHS,
   grade,
+  natural = false,
   className,
   imgClassName,
 }: PictureProps) {
@@ -68,7 +71,7 @@ export function Picture({
   );
 
   return (
-    <span className={clsx("pic", graded && "pic--grade", className)}>
+    <span className={clsx(natural ? "pic-nat" : "pic", graded && "pic--grade", className)}>
       {inner}
     </span>
   );

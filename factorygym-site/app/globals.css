@@ -217,17 +217,27 @@
   }
 
   /* Foto's — consistente look via CSS */
-  .pic {
+  .pic,
+  .pic-nat {
     position: relative;
     display: block;
     overflow: hidden;
   }
+  /* cover-modus: vult de (aspect-)container */
   .pic > picture,
   .pic > img,
   .pic > picture > img {
     display: block;
     height: 100%;
     width: 100%;
+  }
+  /* natuurlijke modus: behoudt de eigen hoogte (masonry) */
+  .pic-nat > picture,
+  .pic-nat > img,
+  .pic-nat > picture > img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .pic--grade > picture > img,
   .pic--grade > img {

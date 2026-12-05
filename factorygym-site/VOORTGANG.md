@@ -141,6 +141,19 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 
 ---
 
+## Fase 8 — Impressie ✅ KLAAR
+
+**Gedaan**
+- `app/impressie/page.tsx`: hero + feitenbalk (300+ toestellen · 24/7 open · 1500 m² · personal training · poseerruimte) + galerij.
+- `Galerij.tsx`: **masonry-grid** (CSS columns) met filters (Alles · Vloer · Machines · Vrije gewichten · Cardio · Poseerruimte) en een soepele fade-layout-animatie bij filteren.
+- `Lightbox.tsx`: fullscreen, pijltjes, swipe (touch), toetsenbord (←, →, Esc), teller "x / 49", bijschrift, scroll-lock.
+- `Picture` kreeg een `natural`-modus (behoudt eigen hoogte) voor de masonry.
+
+**Controle**
+- Build foutloos. Getest: filter "Poseerruimte" → 7 foto's; lightbox opent (teller 1/49), ArrowRight → 2/49. Screenshots `_screenshots/fase8/` bekeken.
+
+---
+
 ## Aangepast t.o.v. oude site
 (wordt per fase aangevuld)
 - **Logo**: het echte logobestand van de oude site is **wit** (op transparant), niet geel. Zo gebruikt op de donkere site (niets verzonnen). De gele-logo-aanname uit de masterprompt gaat voor dit bestand dus niet op.
