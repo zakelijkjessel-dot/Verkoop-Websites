@@ -21,3 +21,6 @@ next-env.d.ts
 
 # os
 Thumbs.db
+
+# build-artefact (zip voor Netlify-drop, opnieuw te maken)
+/factorygym-website.zip
