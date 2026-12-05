@@ -154,6 +154,20 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 
 ---
 
+## Fase 9 — Contact, bedankt, privacy, voorwaarden ✅ KLAAR
+
+**Gedaan**
+- `app/contact/page.tsx`: hero "Probeer het eens zelf." + knop "Probeer", `ContactBlok` met gegevens, **"Bekijk reviews op Google"**-knop, kaart-na-klik (gebouwfoto + Route plannen), formulier (Netlify Forms) met trainer-voorinvulling.
+- `app/bedankt/page.tsx`: bedankpagina (noindex) met terugknoppen.
+- `app/privacy/page.tsx` + `content/privacy.ts`: privacy letterlijk overgenomen, placeholder → **info@factorygym.nl**.
+- `app/algemene-voorwaarden/page.tsx` + `content/voorwaarden.ts`: 15 artikelen letterlijk, **info@factory-gym.nl → info@factorygym.nl** (Artikel 2).
+- `LegalDoc.tsx`: smalle leeskolom (max 720px), inhoudsopgave met ankerlinks, elke kop een id.
+
+**Controle**
+- Build foutloos (12 routes). Netlify-formulier staat correct met alle attributen in de statische HTML (contact + home). Trainer-voorinvulling getest (`?trainer=linda-sengers` → "Je vraag gaat naar Linda Sengers"). Screenshots `_screenshots/fase9/` bekeken.
+
+---
+
 ## Aangepast t.o.v. oude site
 (wordt per fase aangevuld)
 - **Logo**: het echte logobestand van de oude site is **wit** (op transparant), niet geel. Zo gebruikt op de donkere site (niets verzonnen). De gele-logo-aanname uit de masterprompt gaat voor dit bestand dus niet op.
