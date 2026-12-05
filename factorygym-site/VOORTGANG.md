@@ -129,6 +129,18 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 
 ---
 
+## Fase 7 — Over ons, Personal training, Poseerruimte ✅ KLAAR
+
+**Gedaan**
+- `app/over-ons/page.tsx`: hero "Since 2015 / Over ons", "Wie zijn wij" (incl. quote + teamfoto), cijfers 300+/700+, Fitness Programma (4 tegels), "Make a Change — Echte mensen. Echte resultaten." (lichte sectie met 2 foto's), dagkaart-CTA. Teksten ingekort/verbeterd uit de oude pagina, niets verzonnen.
+- `app/personal-training/page.tsx`: hero, coaching-tekst, 3 trainerkaarten (`TrainerCard`: zwart-wit → kleur bij hover, rode streep onder de naam, "Boek bij <voornaam>" → `/contact?trainer=<slug>`), "Neem contact op". Lege specialisatie/bio worden niet getoond.
+- `app/poseerruimte/page.tsx`: hero "Poseerruimte / De enige in de Benelux", **spotlight-sectie** (`Spotlight.tsx`: lichtcirkel volgt de muis, op mobiel langzaam bewegend), 4 blokken, prijsblok **€ 9,99** (was €8,95), knoppen "Boek nu" (Sportivity) + "Neem contact op", galerij met de 7 poseerruimtefoto's.
+
+**Controle**
+- Build foutloos. Screenshots `_screenshots/fase7/` (375 + 1440) bekeken. Geen horizontale scroll op alle pagina's (script).
+
+---
+
 ## Aangepast t.o.v. oude site
 (wordt per fase aangevuld)
 - **Logo**: het echte logobestand van de oude site is **wit** (op transparant), niet geel. Zo gebruikt op de donkere site (niets verzonnen). De gele-logo-aanname uit de masterprompt gaat voor dit bestand dus niet op.
