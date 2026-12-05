@@ -168,6 +168,18 @@ Logboek van de bouw volgens de masterprompt. Per fase: wat gedaan, welke bestand
 
 ---
 
+## Fase 10 — Animaties afmaken ✅ KLAAR
+
+**Gedaan**
+- `IntroOverlay.tsx`: intro alleen bij eerste bezoek (sessionStorage in try/catch), max ~1,2s: zwart scherm, rode diagonale streep schiet over het scherm, logo schaalt in, daarna schuift het weg en opent de site. Niet bij `prefers-reduced-motion`.
+- `app/template.tsx`: paginaovergang = korte rode diagonale wipe (0,5s), alleen bij navigeren (niet bij eerste load), uit bij reduced-motion.
+- `Interactions.tsx`: custom cursor (subtiel rood puntje, groeit boven links, toont "Bekijk" boven galerijfoto's via `data-cursor="view"`) + magnetische knoppen (`.btn` trekt naar de muis). Alleen desktop (`hover: hover`), uit bij reduced-motion/touch.
+
+**Controle**
+- Build foutloos. Getest: intro speelt en verdwijnt volledig (geen blokkerende overlay na ~2s), navigatie blokkeert scroll niet, reduced-motion slaat intro/overgang/cursor over en toont alle inhoud. Intro-frame visueel bekeken.
+
+---
+
 ## Aangepast t.o.v. oude site
 (wordt per fase aangevuld)
 - **Logo**: het echte logobestand van de oude site is **wit** (op transparant), niet geel. Zo gebruikt op de donkere site (niets verzonnen). De gele-logo-aanname uit de masterprompt gaat voor dit bestand dus niet op.

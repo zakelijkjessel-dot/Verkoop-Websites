@@ -58,6 +58,7 @@ export function Galerij() {
               key={f.src}
               type="button"
               onClick={() => setLbIndex(i)}
+              data-cursor="view"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE, delay: Math.min(i * 0.03, 0.4) }}

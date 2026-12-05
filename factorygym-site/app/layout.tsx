@@ -3,6 +3,8 @@ import { Anton, Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { IntroOverlay } from "@/components/layout/IntroOverlay";
+import { Interactions } from "@/components/layout/Interactions";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -46,11 +48,13 @@ export default function RootLayout({
       <body className="font-body bg-ink text-white antialiased">
         <SmoothScroll />
         <MotionProvider>
+          <IntroOverlay />
           <Header />
           {children}
           <Footer />
           <FloatingWhatsApp />
         </MotionProvider>
+        <Interactions />
         <div className="grain" aria-hidden="true" />
       </body>
     </html>
